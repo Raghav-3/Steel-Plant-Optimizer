@@ -76,7 +76,7 @@ def run_system_verification():
         sys.exit(1)
 
     # 5. Test optimizer.py
-    print("\n[5/5] Testing optimizer.py (PuLP MILP Scheduler)...")
+    print("\n[5/5] Testing optimizer.py (PuLP LP Scheduler)...")
     try:
         from optimizer import SMSOptimizer
         optimizer = SMSOptimizer(config, heat_df)
@@ -87,7 +87,7 @@ def run_system_verification():
         # Check monotonicity (t_{j+1} > t_j)
         tap_times = optimized_df['optimized_tap_time'].values
         assert (np.diff(tap_times) > 0).all(), "Optimized tapping times are not strictly increasing!"
-        print("  ✓ MILP Optimizer solved successfully. Schedule monotonicity confirmed.")
+        print("  ✓ LP Optimizer solved successfully. Schedule monotonicity confirmed.")
     except Exception as e:
         print(f"  ✕ FAILED optimizer.py test: {e}")
         sys.exit(1)

@@ -8,7 +8,7 @@ from data_pipeline import HeatDataGenerator
 
 class SMSOptimizer:
     """
-    Mixed-Integer Linear Programming (MILP) scheduling optimization engine
+    Linear Programming (LP) scheduling optimization engine
     for the SMS-II facility (SAIL Rourkela).
 
     Optimizes BOF tapping start times (t_j) to pace arrivals across all stages,
@@ -33,7 +33,7 @@ class SMSOptimizer:
 
     def build_and_solve(self) -> pd.DataFrame:
         """
-        Formulates and solves the tapping time MILP/LP model using PuLP.
+        Formulates and solves the tapping time LP model using PuLP.
 
         Returns
         -------

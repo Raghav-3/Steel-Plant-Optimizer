@@ -54,7 +54,7 @@ st.markdown(
 )
 
 st.markdown('<div class="main-title">🏭 SAIL SMS-II Process Bottleneck & Scheduling Engine</div>', unsafe_allow_html=True)
-st.markdown('<div class="sub-title">Discrete-Event Simulation (SimPy) & Mixed-Integer Linear Programming (PuLP) Platform | SAIL Rourkela</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub-title">Discrete-Event Simulation (SimPy) & Linear Programming (PuLP) Platform | SAIL Rourkela</div>', unsafe_allow_html=True)
 
 
 # -----------------------------------------------------------------------------
@@ -79,7 +79,7 @@ def run_full_pipeline(
     seed: int = 42,
 ) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, Dict[str, Any], Dict[str, Any], pd.DataFrame]:
     """
-    Executes data generation, baseline simulation, analytics, MILP optimization,
+    Executes data generation, baseline simulation, analytics, LP optimization,
     and optimized simulation with end-to-end caching.
     """
     # 1. Configuration
@@ -104,7 +104,7 @@ def run_full_pipeline(
     baseline_analytics = SMSAnalytics(config=config, event_df=baseline_events)
     baseline_report = baseline_analytics.get_bottleneck_report()
 
-    # 4. MILP Optimization
+    # 4. LP Optimization
     optimizer = SMSOptimizer(config=config, heat_data=baseline_df)
     optimized_df = optimizer.build_and_solve()
 
@@ -278,7 +278,7 @@ STAGE_COLORS = {
 # TAB 1: Executive KPI Metrics
 # =============================================================================
 with tab1:
-    st.subheader("Key Performance Indicators (Baseline vs. MILP Optimized)")
+    st.subheader("Key Performance Indicators (Baseline vs. LP Optimized)")
 
     base_avg_delay = float(baseline_events["queue_delay"].mean())
     opt_avg_delay = float(opt_events["queue_delay"].mean())
@@ -344,7 +344,7 @@ with tab1:
         go.Bar(
             x=kpi_categories,
             y=optimized_values,
-            name="MILP Optimized Schedule",
+            name="LP Optimized Schedule",
             marker_color="#10B981",
             text=[f"{v:.1f}" for v in optimized_values],
             textposition="auto",
@@ -382,13 +382,13 @@ with tab1:
 with tab2:
     st.subheader("Interactive Heat Lifecycle Gantt Schedule")
 
-    schedule_options = ["MILP Optimized Schedule", "Unoptimized Baseline Schedule"]
+    schedule_options = ["LP Optimized Schedule", "Unoptimized Baseline Schedule"]
     if enable_capex_scenario and capex_events is not None:
         schedule_options.append(f"CapEx Scenario ({capex_upgrade_unit})")
 
     gantt_schedule_choice = st.radio("Select Schedule View:", schedule_options, horizontal=True)
 
-    if gantt_schedule_choice == "MILP Optimized Schedule":
+    if gantt_schedule_choice == "LP Optimized Schedule":
         selected_events = opt_events
     elif gantt_schedule_choice == "Unoptimized Baseline Schedule":
         selected_events = baseline_events
@@ -513,7 +513,7 @@ with tab3:
 # TAB 4: Schedule Optimization Comparison & CSV Export
 # =============================================================================
 with tab4:
-    st.subheader("Tapping Schedule: Baseline vs. MILP Optimization")
+    st.subheader("Tapping Schedule: Baseline vs. LP Optimization")
 
     col_btn, _ = st.columns([1, 2])
     with col_btn:
@@ -546,7 +546,7 @@ with tab4:
             x=heat_idx,
             y=opt_taps,
             mode="lines+markers",
-            name="MILP Optimized Tap Time (Shop Bottleneck Paced)",
+            name="LP Optimized Tap Time (Shop Bottleneck Paced)",
             line=dict(color="#10B981", width=2.5),
             marker=dict(size=4),
         )
@@ -566,7 +566,7 @@ with tab4:
     fig_diffs = px.histogram(
         x=opt_diffs,
         nbins=25,
-        title="Distribution of MILP Optimized Tapping Spacing (t_{j+1} - t_j)",
+        title="Distribution of LP Optimized Tapping Spacing (t_{j+1} - t_j)",
         labels={"x": "Tap Spacing (mins)"},
         color_discrete_sequence=["#6366F1"],
     )

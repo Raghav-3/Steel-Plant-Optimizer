@@ -114,7 +114,7 @@ class TestAnalyticsEngine:
 
 
 class TestOptimizerEngine:
-    """Test suite for Mixed-Integer Linear Programming scheduler."""
+    """Test suite for Linear Programming scheduler."""
 
     def test_optimizer_monotonicity_and_efficacy(self, default_config: SMSConfig, sample_heat_data: pd.DataFrame):
         # 1. Baseline Run
